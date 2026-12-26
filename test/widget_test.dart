@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_to_do/main.dart';
 
+Future<void> addTodo(WidgetTester tester, String text) async {
+  await tester.tap(find.byIcon(Icons.add));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byType(TextField), text);
+  await tester.tap(find.text('저장'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('할 일을 추가하고 체크하고 지운다', (tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await addTodo(tester, '우유 사기');
+    expect(find.text('우유 사기'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    await tester.tap(find.byType(Checkbox));
     await tester.pump();
+    expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isTrue);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('삭제'));
+    await tester.pump();
+    expect(find.text('우유 사기'), findsNothing);
+  });
+
+  testWidgets('긴 할 일도 화면 밖으로 넘치지 않는다', (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await addTodo(tester, '아주 긴 할 일 ' * 20);
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('삭제').hitTestable(), findsOneWidget);
   });
 }
