@@ -165,26 +165,30 @@ class _HomePageState extends State<HomePage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: isCheckedList[i],
-                        onChanged: (value) => _toggleCheck(i, value),
-                        activeColor: Colors.white,
-                        checkColor: Color(0xFF6A5ACD),
-                      ),
-                      Text(
-                        todoList[i],
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          decoration:
-                              isCheckedList[i]
-                                  ? TextDecoration.lineThrough
-                                  : TextDecoration.none,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Checkbox(
+                          value: isCheckedList[i],
+                          onChanged: (value) => _toggleCheck(i, value),
+                          activeColor: Colors.white,
+                          checkColor: Color(0xFF6A5ACD),
                         ),
-                      ),
-                    ],
+                        Expanded(
+                          child: Text(
+                            todoList[i],
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              decoration:
+                                  isCheckedList[i]
+                                      ? TextDecoration.lineThrough
+                                      : TextDecoration.none,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   Row(
                     children: [
